@@ -1,0 +1,31 @@
+<launch>
+    <!-- 加载环境 -->
+    <!-- <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(find hand_eye_pkg)/worlds/demo_world.world" />
+        <arg name="paused" value="false"/>
+        <arg name="use_sim_time" value="true"/>
+        <arg name="gui" value="true"/>
+        <arg name="headless" value="false"/>
+        <arg name="debug" value="false"/>
+    </include> -->
+    
+    <!-- 参数服务器：读取 xacro 文件并解析为 URDF 字符串 -->
+    <!-- <param name="robot_description" command="$(find xacro)/xacro $(find hand_eye_pkg)/urdf/hand_eye_robot.urdf.xacro" /> -->
+    <!-- <rosparam file="$(find hand_eye_pkg)/config/gazebo_controller.yaml" command="load"/> -->
+    <!-- <include file="$(dirname)/ros_controller.launch"/> -->
+    <include file="$(find lora_moveit_config)/launch/demo_gazebo.launch" />
+    <!-- <include file="$(find realsense2_description)/launch/view_d435i_model.launch" /> -->
+
+    <!-- <include file="$(find lora_moveit_config)/launch/move_group.launch" /> -->
+    <!-- <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" 
+          args="-param robot_description -urdf -model hand_eye_robot" 
+          output="screen"/> -->
+    <!-- <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" /> -->
+    <!-- 启动 robot_state_publisher 节点,它会读取 robot_description 并根据 joint_state 计算 TF 变换 -->
+    <!-- <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" /> -->
+
+    <!-- 启动 RViz -->
+    <!-- 如果有特定的 rviz 配置，可以加上 args，否则会启动默认配置 -->
+    <!-- <node name="rviz" pkg="rviz" type="rviz" args="-d $(find your_package_name)/rviz/view_robot.rviz" required="true" /> -->
+    <!-- <node name="rviz" pkg="rviz" type="rviz" required="true" /> -->
+</launch>

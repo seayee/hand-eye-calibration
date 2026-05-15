@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="my_image_plane">
+    <static>true</static> <!-- 设为静态，不会被物理引擎推动 -->
+    <link name="link">
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal> <!-- 平面朝上 -->
+            <size>0.27 0.21</size> <!-- 图片在仿真中的大小：宽0.24米，高0.18米 -->
+          </plane>
+        </geometry>
+        <material>
+          <script>
+            <!-- 指向材质脚本的路径 -->
+            <uri>model://checkerboard/materials/scripts</uri>
+            <!-- 指向材质脚本中定义的名字 -->
+            <name>checkerboard/Texture</name>
+          </script>
+        </material>
+      </visual>
+      <!-- 如果不需要碰撞检测，可以删掉下面的 collision 标签 -->
+      <collision name="collision">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.27 0.21</size>
+          </plane>
+        </geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

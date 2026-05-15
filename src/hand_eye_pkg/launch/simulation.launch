@@ -1,0 +1,19 @@
+<launch>
+  <!-- 启动 Gazebo 空世界 -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find hand_eye_pkg)/worlds/empty.world"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="true"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+  </include>
+
+  <!-- 加载 URDF 模型 -->
+  <param name="robot_description" 
+         textfile="$(find hand_eye_pkg)/urdf/simple_robot.urdf"/>
+
+  <!-- 在 Gazebo 中生成模型 -->
+  <node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model" 
+        args="-param robot_description -urdf -model simple_robot -x 0 -y 0 -z 0"/>
+</launch>

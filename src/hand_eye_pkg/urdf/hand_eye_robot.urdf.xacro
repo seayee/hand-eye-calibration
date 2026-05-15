@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+
+<robot name="hand_eye_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- 1.引入机械臂 -->
+    <xacro:include filename="$(find inspire_hand_description)/robots/inspire_hand_left.urdf" />
+    <!-- 2.引入摄像头 -->
+    <xacro:include filename="$(find realsense2_description)/urdf/_d435i.urdf.xacro" />
+
+    <!-- <xacro:inspire_hand_left name="hand" />  -->
+    <!-- RealSense visual shell disabled for simulation image capture. It was entering the camera view. -->
+    <!--
+    <xacro:sensor_d435i name="camera" parent="Link6">
+        <origin xyz="0 0.2 0" rpy="0 0 0"/>
+    </xacro:sensor_d435i>
+    -->
+
+    <link name="camera_link"/>
+
+    <joint name="virtual_camera_joint" type="fixed">
+        <parent link="Link6"/>
+        <child link="camera_link"/>
+        <!-- <origin xyz="0.798 0.2 -0.3" rpy="0 1.5708 0"/> -->
+        <origin xyz="0.798 -0.02 1.1" rpy="0 1.5708 0"/>
+    </joint>
+    <!-- 3.定义连接关节 -->
+    <!-- <joint name="hand_eye_joint" type="fixed">
+        <parent link="Link6"/>
+        <child link="camera_link"/>
+        
+        <origin xyz="0.0 0.2 0" rpy="0.0 0.0 0.0"/>
+        <dynamics damping="5.0" friction="1.0"/>
+    </joint> -->
+
+    <gazebo reference="Link6">
+        <!-- 这种是默认材料，让物体在仿真里看起来是灰色的 -->
+        <material>Gazebo/Black</material> 
+        
+        <!-- 必须添加惯性标签，否则仿真起不来 -->
+        <turnGravityOff>false</turnGravityOff>
+    </gazebo>
+
+    <!-- 针对相机 Link -->
+    <gazebo reference="camera_link"> <!-- 这里填你相机的 link 名字 -->
+        <material>Gazebo/Green</material>
+        <sensor type="depth" name="camera_sensor"> <!-- type可以是depth或camera -->
+            <update_rate>30.0</update_rate>
+            <camera name="camera">
+                <horizontal_fov>1.5708</horizontal_fov> <!-- 视场角 -->
+                <image>
+                    <width>640</width>
+                    <height>480</height>
+                    <format>R8G8B8</format>
+                </image>
+                <clip>
+                    <near>0.02</near>
+                    <far>10.0</far>
+                </clip>
+            </camera>
+            
+            <!-- 核心插件：把 Gazebo 的图像转成 ROS 话题 -->
+            <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+                <alwaysOn>true</alwaysOn>
+                <updateRate>30.0</updateRate>
+                <cameraName>camera</cameraName>
+                <imageTopicName>rgb/image_raw</imageTopicName>
+                <cameraInfoTopicName>rgb/camera_info</cameraInfoTopicName>
+                <frameName>camera_link</frameName> <!-- 这里的名字要和你的 link 名字一致 -->
+            </plugin>
+        </sensor>
+    </gazebo>
+</robot>
